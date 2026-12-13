@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval'; img-src 'self' blob: data:; connect-src data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>슬라이드핏 | 강의 사진 PDF 보정</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+<script defer src="vendor/exifr.js"></script><script defer src="vendor/pdf-lib.js"></script><script defer src="vendor/opencv.js"></script>
+</head><body>
+<header><nav><strong><svg width="34" height="34" viewBox="0 0 34 34" fill="none"><rect width="34" height="34" rx="10" fill="#08785d"/><path d="M7 14V9H13M21 9H27V14M27 20V25H21M13 25H7V20" stroke="white" stroke-width="2.4" stroke-linecap="round"/><path fill="#b7f6c9" d="M11 14L23 12V21L11 22Z"/></svg>슬라이드핏</strong><small><i data-icon="lock"></i>이 기기에서만 처리</small></nav></header>
+<main>
+<section id="intro"><h1>강의 사진을 <em>깔끔한 PDF로</em></h1>
+<p>기울어진 슬라이드를 반듯하게 펴서 한 파일로 모아보세요.</p></section>
+<div id="drop">
+<div id="empty">
+<svg viewBox="0 0 240 148" width="222" aria-hidden="true">
+<ellipse cx="120" cy="132" rx="80" ry="6" fill="#dcebe4"/>
+<g transform="rotate(-12 115 76)"><rect x="44" y="24" width="140" height="94" rx="9" fill="#aadfcd" stroke="#388f78" stroke-width="2"/></g>
+<g transform="rotate(6 125 76)">
+<rect x="57" y="27" width="142" height="94" rx="7" fill="#fff" stroke="#08694f" stroke-width="2.5"/>
+<path d="M74 48H124" stroke="#184c40" stroke-width="7" stroke-linecap="round"/>
+<path d="M73 64H113M73 74H104M73 84H110" stroke="#c4dcd5" stroke-width="4" stroke-linecap="round"/>
+<path d="M135 99V83M153 99V72M171 99V60" stroke="#64c9a3" stroke-width="12"/>
+<path d="M129 74L146 59L157 62L177 43M167 43H177V53" stroke="#107456" stroke-width="3" fill="none" stroke-linejoin="round"/>
+<g fill="white" stroke="#09825e" stroke-width="3"><circle cx="57" cy="27" r="5"/><circle cx="199" cy="27" r="5"/><circle cx="57" cy="121" r="5"/><circle cx="199" cy="121" r="5"/></g></g>
+<path d="M26 37Q28 49 38 50Q28 51 26 63Q24 51 14 50Q24 49 26 37M212 83Q214 92 222 93Q214 94 212 103Q210 94 202 93Q210 92 212 83" fill="#f3b442"/>
+</svg>
+<h2>강의 사진 추가</h2><p>여러 장을 선택하거나 여기로 끌어다 놓으세요.</p></div>
+<div class="actions"><button id="pick" class="primary"><i data-icon="photo"></i>사진 선택</button><button id="shoot"><i data-icon="camera"></i>카메라 촬영</button></div>
+<input hidden type="file" accept="image/*" multiple id="gallery" aria-label="사진 선택"><input hidden type="file" accept="image/*" capture="environment" id="camera" aria-label="카메라 촬영">
+</div>
+<div id="work" hidden>
+<div class="row"><h2 id="counter"></h2><button id="rotate" aria-label="오른쪽으로 90도 회전"><i data-icon="rotate"></i>90° 회전</button><button id="remove"><i data-icon="trash"></i>삭제</button></div>
+<div id="stage"><canvas id="editor"></canvas></div>
+<p id="hint"></p>
+<div class="rail"><button id="prev" aria-label="이전 사진 목록">‹</button><div id="strip"></div><button id="next" aria-label="다음 사진 목록">›</button></div><p>사진을 끌어서 페이지 순서를 바꿀 수 있어요.</p>
+</div>
+<section class="settings"><div class="row"><b>페이지 비율</b><div class="switch"><button aria-pressed="true" id="wide">16:9</button><button aria-pressed="false" id="normal">4:3</button></div></div>
+<button class="primary" id="save" disabled><i data-icon="download"></i>PDF 다운로드</button>
+<a hidden id="again" target="_blank" rel="noopener">완성된 PDF 열기</a></section>
+<p role="status" id="status"></p>
+</main></body></html>
